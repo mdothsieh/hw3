@@ -83,7 +83,19 @@ Node* llfilter(Node* head, Comp pred)
     //*********************************************
     // Provide your implementation below
     //*********************************************
+    if (head == NULL) {
+        return NULL;
+    }
 
+    if(pred(head->val)){
+        Node* nextNode = head->next; //store next node
+        delete head;   // delete current 
+        return llfilter(nextNode, pred); // recursive call
+    } else {
+
+        head->next = llfilter(head->next, pred); //keep 
+        return head;
+    }
 
 }
 
